@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Designer Studio Command Centre — StudioCraft Atelier</title>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('studio_theme');
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+        })();
+    </script>
+    <link rel="stylesheet" href="style.css?v=7">
+</head>
+<body class="dashboard-body">
+
+    <!-- Mobile Topbar Navigation -->
+    <header class="mobile-topbar">
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <span class="sidebar-brand-mark" style="width: 28px; height: 28px; font-size: 0.9rem;">A</span>
+            <span style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 600;">StudioCraft</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+            <button class="theme-toggle-btn" aria-label="Switch theme" title="Switch theme">
+                <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+                <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+            </button>
+            <button class="mobile-menu-btn" aria-label="Toggle Navigation">☰</button>
+        </div>
+    </header>
+
+    <!-- Workspace Sidebar Panel Layout -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <span class="sidebar-brand-mark">A</span>
+            <div class="sidebar-brand-text">
+                <span class="sidebar-brand-name">StudioCraft</span>
+                <span class="sidebar-brand-tag">Atelier Architecture</span>
+            </div>
+        </div>
+
+        <div class="sidebar-user">
+            <div class="sidebar-user-avatar">KD</div>
+            <div class="sidebar-user-info">
+                <span class="sidebar-user-name" id="sidebarAdminName">Kavin</span>
+                <span class="sidebar-user-role" id="sidebarAdminRole">Principal Designer</span>
+            </div>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li><a href="dashboard.html" class="active"><span class="menu-icon">📊</span> Dashboard</a></li>
+            <li><a href="clients.html"><span class="menu-icon">👥</span> Clients Directory</a></li>
+            <li><a href="projects.html"><span class="menu-icon">📐</span> Project Tracking</a></li>
+            <li><a href="designs.html"><span class="menu-icon">🎨</span> Design Catalog</a></li>
+            <li><a href="budget.html"><span class="menu-icon">🧮</span> Budget Calculator</a></li>
+            <li><a href="payments.html"><span class="menu-icon">💳</span> Payments & Billing</a></li>
+            <li><a href="reports.html"><span class="menu-icon">📈</span> Audit Reports</a></li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <a href="index.html" id="logoutBtn">
+                <span>🚪</span> Exit Studio Workspace
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Live Workspace Panel View -->
+    <main class="dashboard-main">
+        <!-- Top Studio Meta Strip -->
+        <div class="top-meta-bar">
+            <div class="studio-status-pill">
+                <span class="pulse-dot"></span>
+                <span>Studio Systems Operational &bull; Live Java Engine</span>
+            </div>
+            <div class="top-meta-right">
+                <span class="top-meta-date" id="currentDateSpan">Loading date...</span>
+                <button class="theme-toggle-btn" aria-label="Switch theme" title="Switch theme">
+                    <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+                <a href="projects.html" class="btn btn-sm btn-primary">+ New Assignment</a>
+            </div>
+        </div>
+
+        <!-- Welcome Header -->
+        <div class="workspace-header">
+            <span class="section-label">Practice Overview</span>
+            <h2 id="welcomeHeading">Welcome back, Designer</h2>
+            <p>Real-time architectural milestones, active client pipelines, and studio financial indicators.</p>
+        </div>
+
+        <!-- Operational Metrics Cards Grid Layout -->
+        <section class="metrics-grid">
+            <div class="metric-card stagger-1">
+                <h3>Total Clients</h3>
+                <div class="number" id="dashTotalClients">0</div>
+                <div class="metric-meta">
+                    <span class="status-up">Active Accounts</span>
+                    <a href="clients.html" style="font-size: 0.78rem; color: var(--text-muted); text-decoration: underline;">Directory &rarr;</a>
+                </div>
+            </div>
+            <div class="metric-card stagger-2">
+                <h3>Active Projects</h3>
+                <div class="number" id="dashActiveProjects">0</div>
+                <div class="metric-meta">
+                    <span class="status-pending">In Progress Pipelines</span>
+                    <a href="projects.html" style="font-size: 0.78rem; color: var(--text-muted); text-decoration: underline;">Tracking &rarr;</a>
+                </div>
+            </div>
+            <div class="metric-card stagger-3">
+                <h3>Total Bookings Value</h3>
+                <div class="number" id="dashTotalBudget">₹0</div>
+                <div class="metric-meta">
+                    <span class="status-up">Gross Valuation</span>
+                    <a href="budget.html" style="font-size: 0.78rem; color: var(--text-muted); text-decoration: underline;">Estimates &rarr;</a>
+                </div>
+            </div>
+            <div class="metric-card stagger-4">
+                <h3>Pending Receivables</h3>
+                <div class="number" id="dashPendingPayments">₹0</div>
+                <div class="metric-meta">
+                    <span class="status-alert">Awaiting Settlement</span>
+                    <a href="payments.html" style="font-size: 0.78rem; color: var(--text-muted); text-decoration: underline;">Ledger &rarr;</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Current Operational Projects Pipeline Container -->
+        <section class="data-box">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 1rem; margin-bottom: 0.5rem;">
+                <div>
+                    <h3>Current Project Pipelines</h3>
+                    <p class="data-box-subtitle" style="margin-bottom: 0;">Active property commissions synchronized with backend memory.</p>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <a href="projects.html" class="btn btn-sm btn-outline">Manage Assignments</a>
+                    <a href="designs.html" class="btn btn-sm btn-olive">Browse Themes</a>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="dashboard-table">
+                    <thead>
+                        <tr>
+                            <th>Project ID</th>
+                            <th>Client Name</th>
+                            <th>Spatial Concept</th>
+                            <th>Current Milestone</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dashProjectTableBody">
+                        <tr>
+                            <td colspan="4" style="text-align: center; color: var(--text-muted); padding: 30px;">
+                                ✦ Initializing live studio pipeline synchronization...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Initialize Dashboard Automation Controls -->
+    <script src="common.js?v=3"></script>
+    <script src="dashboard.js?v=2"></script>
+</body>
+</html>

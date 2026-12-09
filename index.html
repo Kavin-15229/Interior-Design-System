@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudioCraft Atelier — Luxury Interior Architecture & Studio Management</title>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('studio_theme');
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+        })();
+    </script>
+    <link rel="stylesheet" href="style.css?v=7">
+</head>
+<body>
+
+    <!-- Luxury Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <a href="#home" class="logo">
+            <span class="logo-symbol">A</span>
+            <span>StudioCraft</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#showcase">Portfolio</a></li>
+            <li><a href="#about">Studio</a></li>
+            <li>
+                <button class="theme-toggle-btn" aria-label="Switch theme" title="Switch theme">
+                    <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </li>
+            <li><a href="login.html" class="btn-nav">Designer Portal</a></li>
+        </ul>
+    </nav>
+
+    <!-- Editorial Hero Section with Architectural Sketch Background -->
+    <header id="home" class="hero landing-hero">
+        <div class="hero-content">
+            <span class="hero-eyebrow">Haute Interior Architecture & Management</span>
+            <h1>Where Spatial Elegance Meets <em>Flawless Studio Operations</em></h1>
+            <p>Elevate your design practice. StudioCraft bridges visionary architectural concepts, bespoke material calculation, real-time client pipelines, and financial ledger control in one cohesive atelier suite.</p>
+            <div class="hero-actions">
+                <a href="login.html" class="btn btn-main">Enter Studio Workspace</a>
+                <a href="#showcase" class="btn btn-secondary btn-lg">View Curated Portfolio</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Architectural Manifesto Strip -->
+    <section class="studio-manifesto">
+        <div class="manifesto-inner">
+            <blockquote class="manifesto-quote">
+                “Luxury is when it seems flawless, when you reach the right balance between all aspects, it's understated and never loud.”
+            </blockquote>
+            <cite class="manifesto-attribution">— Atelier Craft Design Manifesto</cite>
+        </div>
+    </section>
+
+    <!-- Services / Core Pillars Section -->
+    <section id="services" class="services">
+        <span class="section-label">Core Capabilities</span>
+        <h2>Precision Practice Management</h2>
+        <p class="section-subtitle">Tailored specifically for elite interior studios, architects, and discerning design teams who demand uncompromising operational clarity.</p>
+        
+        <div class="card-container">
+            <div class="card">
+                <span class="card-num">01 /</span>
+                <div class="card-icon">🏛️</div>
+                <h3>Client Directory</h3>
+                <p>Onboard and curate high-net-worth client accounts with property coordinates, site dossiers, and direct assignment associations.</p>
+            </div>
+            <div class="card">
+                <span class="card-num">02 /</span>
+                <div class="card-icon">📐</div>
+                <h3>Project Pipelines</h3>
+                <p>Trace architectural assignments from initial concept briefing and moodboard selection through to structural delivery and milestone signoff.</p>
+            </div>
+            <div class="card">
+                <span class="card-num">03 /</span>
+                <div class="card-icon">⚖️</div>
+                <h3>Ledger & Taxation</h3>
+                <p>Dynamic commercial quotations factoring bespoke material finishes, custom labor indices, GST tiers, and milestone billing collection.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curated Visual Showcase Section -->
+    <section id="showcase" class="showcase">
+        <span class="section-label">Curated Portfolio</span>
+        <h2>Signature Living Environments</h2>
+        <p class="section-subtitle">An editorial curation of spaces realized and administered through the StudioCraft workspace engine.</p>
+        
+        <div class="image-grid">
+            <div class="grid-item">
+                <img src="Living Room.jpg" alt="Royal Living Room Concept">
+                <div class="img-overlay">
+                    <span class="badge-pill">Residential Suite</span>
+                    <h4>Royal Living Room</h4>
+                    <p>Minimalist geometry, acoustic timber panels & cove illumination</p>
+                </div>
+            </div>
+            <div class="grid-item">
+                <img src="Euro-Modular  Modern Kitchen.jpg" alt="Euro-Modular Modern Kitchen">
+                <div class="img-overlay">
+                    <span class="badge-pill">Culinary Architecture</span>
+                    <h4>Euro-Modular Kitchen</h4>
+                    <p>Seamless quartz worktops & integrated touchless cabinetry</p>
+                </div>
+            </div>
+            <div class="grid-item">
+                <img src="Master Bedroom.jpg" alt="Master Bedroom Suite">
+                <div class="img-overlay">
+                    <span class="badge-pill">Sanctuary</span>
+                    <h4>Contemporary Master Suite</h4>
+                    <p>Velvet-weave upholstered headboards & smoked-glass wardrobes</p>
+                </div>
+            </div>
+            <div class="grid-item">
+                <img src="Private Coorporate Office.png" alt="Executive Corporate Studio">
+                <div class="img-overlay">
+                    <span class="badge-pill">Commercial Workspace</span>
+                    <h4>Executive Studio Office</h4>
+                    <p>Soundproof acoustic isolation, flush wiring & walnut cabinetry</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Studio About Section -->
+    <section id="about" class="about">
+        <span class="section-label">Our Philosophy</span>
+        <h2>Engineered for Discerning Designers</h2>
+        <p>StudioCraft replaces disjointed spreadsheets and manual invoices with a unified digital command centre. Backed by high-reliability architectural data pipelines, our platform ensures every quotation is mathematically sealed, every client is faithfully represented, and every project milestone is achieved with absolute precision.</p>
+
+        <div class="about-metrics">
+            <div class="about-stat">
+                <div class="val">140+</div>
+                <div class="lbl">Projects Executed</div>
+            </div>
+            <div class="about-stat">
+                <div class="val">100%</div>
+                <div class="lbl">Budget Accuracy</div>
+            </div>
+            <div class="about-stat">
+                <div class="val">4.9/5</div>
+                <div class="lbl">Client Approval Rating</div>
+            </div>
+            <div class="about-stat">
+                <div class="val">₹8.5Cr+</div>
+                <div class="lbl">Portfolio Valuation</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Luxury Editorial Footer -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="logo-symbol" style="display: inline-flex; width: 24px; height: 24px; font-size: 0.8rem; vertical-align: middle; margin-right: 8px;">A</span>
+                StudioCraft Atelier
+            </div>
+            <ul class="footer-links">
+                <li><a href="dashboard.html">Workspace Dashboard</a></li>
+                <li><a href="clients.html">Clients</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="designs.html">Catalog</a></li>
+                <li><a href="budget.html">Calculator</a></li>
+                <li><a href="payments.html">Ledger</a></li>
+                <li><a href="reports.html">Reports</a></li>
+                <li><a href="login.html">Sign In</a></li>
+            </ul>
+        </div>
+        <div class="footer-copyright">
+            &copy; 2026 StudioCraft Atelier & Innova Interior Architecture Systems. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="common.js?v=3"></script>
+    <script>
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 40) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>

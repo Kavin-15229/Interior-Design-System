@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudioCraft Atelier — Principal Designer Portal</title>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('studio_theme');
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+        })();
+    </script>
+    <link rel="stylesheet" href="style.css?v=7">
+</head>
+<body class="auth-body">
+
+    <div class="auth-wrapper">
+        <!-- Visual Architectural Editorial Panel -->
+        <div class="auth-visual">
+            <img src="Living Room.jpg" alt="Luxury Architectural Interior">
+            <div class="auth-visual-content">
+                <div class="auth-visual-logo">
+                    <span class="logo-symbol">A</span>
+                    <span>StudioCraft</span>
+                </div>
+            </div>
+            <div class="auth-visual-quote">
+                <blockquote>“Simplicity is about subtracting the obvious and adding the meaningful.”</blockquote>
+                <cite>— Atelier Architecture & Spatial Craft</cite>
+            </div>
+        </div>
+
+        <!-- Auth Form Panel -->
+        <div class="auth-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem;">
+                <span class="section-label" style="margin-bottom: 0;">Restricted Access</span>
+                <button class="theme-toggle-btn" aria-label="Switch theme" title="Switch theme">
+                    <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="auth-header">
+                <h2>Designer Portal</h2>
+                <p>Sign in to access your studio management command centre.</p>
+            </div>
+
+            <!-- Demo helper prompt -->
+            <div class="auth-demo-hint">
+                <span>Default Access: <code>admin</code> / <code>password</code></span>
+                <button type="button" class="btn btn-sm btn-outline" onclick="fillDemoCredentials()" style="padding: 3px 8px; font-size: 0.72rem;">Auto-Fill</button>
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginUsername">Workspace Identity</label>
+                    <input type="text" id="loginUsername" placeholder="Enter username (e.g., admin)" required autofocus>
+                </div>
+                <div class="form-group" style="margin-bottom: 2rem;">
+                    <label for="loginPassword">Security Passkey</label>
+                    <input type="password" id="loginPassword" placeholder="Enter password (e.g., password)" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 13px;">Enter Workspace</button>
+            </form>
+
+            <a href="register.html" class="auth-link">Onboard New Administrator Profile &rarr;</a>
+            <div style="text-align: center; margin-top: 1.5rem;">
+                <a href="index.html" style="font-size: 0.8rem; color: var(--text-muted); text-decoration: none;">&larr; Return to Public Showcase</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="common.js?v=3"></script>
+    <script src="auth.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Ledger & Billing Collection — StudioCraft Atelier</title>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('studio_theme');
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+        })();
+    </script>
+    <link rel="stylesheet" href="style.css?v=7">
+</head>
+<body class="dashboard-body">
+
+    <!-- Mobile Topbar Navigation -->
+    <header class="mobile-topbar">
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <span class="sidebar-brand-mark" style="width: 28px; height: 28px; font-size: 0.9rem;">A</span>
+            <span style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 600;">StudioCraft</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+            <button class="theme-toggle-btn" aria-label="Switch theme" title="Switch theme">
+                <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+                <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+            </button>
+            <button class="mobile-menu-btn" aria-label="Toggle Navigation">☰</button>
+        </div>
+    </header>
+
+    <!-- Workspace Sidebar Panel Layout -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <span class="sidebar-brand-mark">A</span>
+            <div class="sidebar-brand-text">
+                <span class="sidebar-brand-name">StudioCraft</span>
+                <span class="sidebar-brand-tag">Atelier Architecture</span>
+            </div>
+        </div>
+
+        <div class="sidebar-user">
+            <div class="sidebar-user-avatar">KD</div>
+            <div class="sidebar-user-info">
+                <span class="sidebar-user-name">Kavin</span>
+                <span class="sidebar-user-role">Principal Designer</span>
+            </div>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li><a href="dashboard.html"><span class="menu-icon">📊</span> Dashboard</a></li>
+            <li><a href="clients.html"><span class="menu-icon">👥</span> Clients Directory</a></li>
+            <li><a href="projects.html"><span class="menu-icon">📐</span> Project Tracking</a></li>
+            <li><a href="designs.html"><span class="menu-icon">🎨</span> Design Catalog</a></li>
+            <li><a href="budget.html"><span class="menu-icon">🧮</span> Budget Calculator</a></li>
+            <li><a href="payments.html" class="active"><span class="menu-icon">💳</span> Payments & Billing</a></li>
+            <li><a href="reports.html"><span class="menu-icon">📈</span> Audit Reports</a></li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <a href="index.html" id="logoutBtn">
+                <span>🚪</span> Exit Studio Workspace
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Workspace Content Panel -->
+    <main class="dashboard-main">
+        <!-- Top Meta Strip -->
+        <div class="top-meta-bar">
+            <div class="studio-status-pill">
+                <span class="pulse-dot"></span>
+                <span>Financial Ledger &bull; Java Payments API</span>
+            </div>
+            <div class="top-meta-right">
+                <span class="top-meta-date" id="currentDateSpan">Loading date...</span>
+                <button class="theme-toggle-btn" aria-label="Switch theme" title="Switch theme">
+                    <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="workspace-header">
+            <span class="section-label">Finance & Billings</span>
+            <h2>Payment Ledger & Milestone Collection</h2>
+            <p>Supervise project budget ceilings, post client milestone disbursements, and audit outstanding accounts receivable.</p>
+        </div>
+
+        <!-- Financial Overview Milestone Box -->
+        <section class="financial-summary-box">
+            <h3 style="margin-bottom: 16px; color: var(--text-primary);">Global Studio Financial Summary</h3>
+            <div class="metrics-grid" style="margin-bottom: 0;">
+                <div class="metric-card stagger-1" style="background: var(--bg-surface-sunken);">
+                    <h3>Allotted Budget Ceiling</h3>
+                    <div class="number" id="payTotalBudget">₹0</div>
+                    <span class="status-pending">Contract Valuations</span>
+                </div>
+                <div class="metric-card stagger-2" style="background: var(--bg-surface-sunken);">
+                    <h3>Total Amount Collected</h3>
+                    <div class="number" id="payAmountPaid" style="color: var(--status-success-text);">₹0</div>
+                    <span class="status-up">Cleared Receivables</span>
+                </div>
+                <div class="metric-card stagger-3" style="background: var(--bg-surface-sunken);">
+                    <h3>Outstanding Balance</h3>
+                    <div class="number" id="payRemainingAmount" style="color: var(--status-error-text);">₹0</div>
+                    <span class="status-alert">Awaiting Settlement</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="workspace-split">
+            <!-- Left Side: Collect Payment Form -->
+            <section class="form-side data-box">
+                <h3>Record Client Installment</h3>
+                <p class="data-box-subtitle">Log transaction against an active project contract.</p>
+                
+                <form id="recordPaymentForm" class="payment-form-group" style="margin-top: 15px;">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="payClientSelect">Select Billing Project Assignment</label>
+                        <select id="payClientSelect" required>
+                            <option value="" disabled selected>Loading active project pipelines...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="paymentTier">Payment Milestone Tier Schedule</label>
+                        <select id="paymentTier" required>
+                            <option value="2">Milestone 1 — Advance / Mobilization Down-Payment (50%)</option>
+                            <option value="1">Milestone 2 — Mid-Stage Structural Clearance (30%)</option>
+                            <option value="0">Milestone 3 — Final Handover & Snagging Clearance (20%)</option>
+                        </select>
+                    </div>
+
+                    <div style="margin-top: 10px;">
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 13px;">Post Installment Transaction</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Right Side: Recent Transactions History Table -->
+            <section class="ledger-side data-box">
+                <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                    <h3>Receipt Transaction History</h3>
+                    <span class="badge badge-progress">Live Ledger</span>
+                </div>
+                <p class="data-box-subtitle">Chronological ledger of client disbursement settlements.</p>
+
+                <div class="table-responsive">
+                    <table class="dashboard-table" style="margin-top: 12px;">
+                        <thead>
+                            <tr>
+                                <th>Transaction Ref</th>
+                                <th>Project & Client Reference</th>
+                                <th>Milestone Schedule</th>
+                                <th>Disbursed Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="paymentHistoryBody">
+                            <tr>
+                                <td colspan="4" style="text-align: center; color: var(--text-muted); padding: 30px;">
+                                    ✦ Connecting to billing transactions ledger...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="common.js?v=3"></script>
+    <script src="payments.js?v=7"></script>
+</body>
+</html>
