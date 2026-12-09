@@ -1,4 +1,4 @@
-# Interior Design System (StudioCraft / Innova Interiors)
+# Interior Design System (StudioCraft)
 
 A full-stack Interior Design Studio Management Web Application built with a zero-dependency **Java 11** backend (`com.sun.net.httpserver.HttpServer`) and a responsive **HTML5, CSS3, and Vanilla JavaScript** frontend. The system streamlines client management, interior project tracking, design catalog browsing, budget estimation, payment tracking, and live financial reporting.
 
